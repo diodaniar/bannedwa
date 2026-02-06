@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>WA Report Helper</title>
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI,Arial;
+    background:linear-gradient(135deg,#050b18,#0a1f2f);
+    color:#fff;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.box{
+    width:360px;
+    background:rgba(0,0,0,.6);
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 0 30px rgba(0,200,255,.25);
+}
+h2{
+    text-align:center;
+    color:#00eaff;
+}
+input,select,button{
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:#0c1625;
+    color:#fff;
+}
+button{
+    margin-top:18px;
+    background:linear-gradient(90deg,#00eaff,#0077ff);
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{opacity:.9}
+.note{
+    margin-top:12px;
+    font-size:11px;
+    color:#aaa;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>BANNED WA BY DIO</h2>
+
+    <input type="text" id="nomor" placeholder="Nomor (contoh: +628xxxx)">
+
+    <select id="alasan">
+        <option value="">-- PILIH FITUR BANNED --</option>
+        <option>Kenon 7 Hari</option>
+        <option>Kenon Perma</option>
+        <option>Perma Hard</option>
+        <option>Kenon Biasa</option>
+        <option>Spam Chat</option>
+    </select>
+
+    <button onclick="lapor()">BANNED</button>
+
+    <div class="note">
+        
+    </div>
+</div>
+
+<script>
+function lapor(){
+    let nomor=document.getElementById("nomor").value;
+    let alasan=document.getElementById("alasan").value;
+
+    if(nomor==""||alasan==""){
+        alert("Nomor & alasan wajib diisi!");
+        return;
+    }
+
+    let subject = encodeURIComponent("Report WhatsApp Account");
+    let body = encodeURIComponent(
+`Hello WhatsApp Support Team,
+
+I would like to report a WhatsApp account with the following details:
+
+Phone Number:
+${nomor}
+
+Reason for Report:
+${alasan}
+
+This account is suspected of violating WhatsApp policies.
+Please review and take appropriate action.
+
+Thank you.
+
+Regards`
+    );
+
+    // email resmi support WhatsApp
+    let email = "support@whatsapp.com";
+
+    window.location.href =
+        `mailto:${email}?subject=${subject}&body=${body}`;
+}
+</script>
+
+</body>
+</html>
